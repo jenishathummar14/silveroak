@@ -68,8 +68,8 @@ function Userdetail() {
                             <h1 className='texter space'>{userdata?.thought}</h1>
                             {/* {userdata?.thought?.map((f)=> <p className="texter space">{f}</p>)} */}
                         </div>
-                        {userdata?.comments?.map(com => (
-                            <div className='editor text-wrap' key={com?._id}>
+                        {userdata?.comments?.map((com,i) => (
+                            <div className='editor text-wrap' key={i}>
                                 <h1 className='fle items-center '>
                                     <span className="material-symbols-outlined miniplus">
                                         person

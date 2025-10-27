@@ -108,8 +108,8 @@ function Thoughts() {
       )}
 
       <div className="card flex gap-4 justify-center p-4 flex-wrap ">
-        {apiData?.map(item => (
-          <div data-aos="fade-up" data-aos-once="true" className="temp flex flex-col p-4 rounded-lg gap-4" style={{ border: `2px solid ${item?.color}` }} id='carder' key={item._id}>
+        {apiData?.map((item,i) => (
+          <div data-aos="fade-up" data-aos-once="true" className="temp flex flex-col p-4 rounded-lg gap-4" style={{ border: `2px solid ${item?.color}` }} id='carder' key={i}>
 
             <div className='upper '>
               <h1 className=' flex items-center '> <span className=" material-symbols-outlined m-0">person</span> {item?.username}</h1>
@@ -118,7 +118,7 @@ function Thoughts() {
                 <div>
                   <h1 className="texter2">{item?.typer}</h1>
                  
-                  {item.thought.map((f)=> <p className="texter space">{f}</p>)}
+                  {item.thought.map((f,i)=> <p className="texter space" key={i}>{f}</p>)}
                 </div>
 
             <div className=' flex items-end border-b-2 border-black mini justify-between cursor-pointer ' onClick={() => setter2(item?.username)} >
@@ -162,8 +162,8 @@ function Thoughts() {
                   <button className=' bg-black text-white px-4 rounded-lg' onClick={() => addcom(item?.username)}>Submit</button>
                 </div>
 
-                {item.comments.map(com => (
-                  <div className='editor text-wrap' key={com?._id}>
+                {item.comments.map((com,i) => (
+                  <div className='editor text-wrap' key={i}>
                     <h1 className='fle items-center '>
                       <span className="material-symbols-outlined miniplus">
                         person
